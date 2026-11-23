@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Guide for anyone changing this repository — human contributors and AI coding agents (Codex,
-Claude Code, Pi Bot's own dev Bot) alike.
+Claude Code, Cola Bot's own dev Bot) alike.
 
 > Maintainers also check out a private development repository into this same working tree. When
 > `AGENTS.internal.md` exists at the repository root, read it first: its rules add to and take
@@ -9,7 +9,7 @@ Claude Code, Pi Bot's own dev Bot) alike.
 
 ## The project
 
-Pi Bot is a desktop app in which a team of named Bots works on the user's own computer: direct
+Cola Bot is a desktop app in which a team of named Bots works on the user's own computer: direct
 chats, group chats, routines, operating the computer, connected apps. The agent kernel is
 [pi](https://github.com/earendil-works/pi), and the "brain" runs on the user's machine as well.
 An optional Android app, a relay and a headless runner extend it to other devices.
