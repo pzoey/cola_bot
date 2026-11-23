@@ -45,7 +45,7 @@ const iosAppGroup = process.env.EXPO_PUBLIC_IOS_APP_GROUP || "group.space.pibot.
 const iosPush = process.env.PIBOT_IOS_PUSH === "1";
 
 export default {
-  name: "Pi Bot",
+  name: "Cola Bot",
   slug: "pi-bot-mobile",
   ...(expoOwner ? { owner: expoOwner } : {}),
   version,
@@ -101,7 +101,7 @@ export default {
         microphonePermission: false,
       },
     ],
-    // Share to Pi Bot: images, files, links and text; unsupported types are refused in-app.
+    // Share to Cola Bot: images, files, links and text; unsupported types are refused in-app.
     [
       "expo-share-intent",
       {
