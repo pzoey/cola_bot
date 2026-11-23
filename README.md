@@ -1,4 +1,4 @@
-# Pi Bot
+# Cola Bot
 
 **An open-source, local-first AI agent team for your desktop.** Named AI Bots work on your own
 computer: chat with one or put several in a group chat, and they plan, run commands, edit files,
@@ -22,7 +22,7 @@ agent kernel.
 
 [English](README.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-Pi Bot is a desktop app in which a team of named Bots works on your own computer. You chat with a
+Cola Bot is a desktop app in which a team of named Bots works on your own computer. You chat with a
 Bot directly or put several in a group chat, give them a working folder, and they plan, run
 commands, edit files and hand work to each other, while every risky step waits for your approval.
 The "brain" runs on your machine too: chats, files, memory and keys stay local, and only the
@@ -48,8 +48,8 @@ Website and downloads: <https://pibot.space> · User guide: [docs/guide](docs/gu
 - **More devices, optional.** An Android app, runners on other computers or servers, a relay you
   can host yourself, and use from editors over ACP.
 
-Pi Bot runs on macOS 13 Ventura or later, Windows 10 / 11 and 64-bit Linux. It has no telemetry,
-and Pi Bot's own servers never receive your chats or files. Besides the model provider you choose,
+Cola Bot runs on macOS 13 Ventura or later, Windows 10 / 11 and 64-bit Linux. It has no telemetry,
+and Cola Bot's own servers never receive your chats or files. Besides the model provider you choose,
 it connects only for update checks, the websites and searches your Bots use, and features you turn
 on (phone, runners, connections), each explained first. See
 [docs/privacy](docs/privacy/en/outbound-connections.md) for every outbound connection.
