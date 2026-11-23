@@ -45,7 +45,7 @@ These do not bend without a maintainer's explicit agreement.
    Expo + TypeScript; the relay (`apps/relay`) is a Cloudflare Worker in TypeScript.
 2. **pi is a pinned npm dependency, imported only in `packages/agent`.** Use the
    `@earendil-works/*` packages at exact versions. Never call a `pi` CLI installed on the
-   machine, and never read or write pi's data directory (`~/.pi`): Pi Bot keeps credentials,
+   machine, and never read or write pi's data directory (`~/.pi`): Cola Bot keeps credentials,
    models, settings and sessions in its own data directory or in memory.
 3. **The brain does not depend on Electron.** `packages/*` (except `packages/ui`) must not import
    `electron` and must run under plain Node, because the same code runs headless. Electron
