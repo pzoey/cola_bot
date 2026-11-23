@@ -15,7 +15,7 @@ agent kernel.
 </p>
 
 <p align="center">
-  <a href="docs/assets/pibot-intro-60s.mp4"><img src="docs/assets/pibot-intro-15s.gif" width="800" alt="Pi Bot in 15 seconds (click for the 60-second video with sound)"></a>
+  <a href="docs/assets/pibot-intro-60s.mp4"><img src="docs/assets/pibot-intro-15s.gif" width="800" alt="Cola Bot in 15 seconds (click for the 60-second video with sound)"></a>
 </p>
 
 <p align="center">▶ <a href="docs/assets/pibot-intro-60s.mp4">Watch the 60-second video</a> · <a href="https://pibot.space">Download</a> · <a href="docs/guide/README.md">User guide</a> · <a href="https://pibot.space/en/guides/">Online docs</a></p>
@@ -71,7 +71,7 @@ pnpm install
 pnpm dev        # start the desktop app in development
 ```
 
-Set `PIBOT_DATA_DIR` to keep development data apart from an installed Pi Bot. Other commands:
+Set `PIBOT_DATA_DIR` to keep development data apart from an installed Cola Bot. Other commands:
 
 | Command | Purpose |
 |---|---|
