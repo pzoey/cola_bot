@@ -1,6 +1,6 @@
 appId: app.pibot.desktop
-productName: Pi Bot
-artifactName: PiBot-${version}-${os}-${arch}-test.${ext}
+productName: Cola Bot
+artifactName: ColaBot-${version}-${os}-${arch}-test.${ext}
 extraMetadata:
   pibotBuildMode: test
 directories:
@@ -55,7 +55,7 @@ publish:
 # The sign-in page's "back to Pi Bot" link (Info.plist on macOS, desktop file on Linux;
 # Windows registers at runtime, see src/main/window/app-url.ts).
 protocols:
-  - name: Pi Bot
+  - name: Cola Bot
     schemes:
       - pibot
 mac:
@@ -88,9 +88,9 @@ mac:
       - zh_CN
       - zh_TW
     CFBundleAllowMixedLocalizations: true
-    NSCalendarsUsageDescription: Pi Bot accesses calendars only when you connect the calendar app and approve the operation.
-    NSCalendarsFullAccessUsageDescription: Pi Bot reads and edits selected calendar events after you enable the connection and approve the operation.
-    NSContactsUsageDescription: Pi Bot reads and edits contacts after you enable the connection and approve the operation.
+    NSCalendarsUsageDescription: Cola Bot accesses calendars only when you connect the calendar app and approve the operation.
+    NSCalendarsFullAccessUsageDescription: Cola Bot reads and edits selected calendar events after you enable the connection and approve the operation.
+    NSContactsUsageDescription: Cola Bot reads and edits contacts after you enable the connection and approve the operation.
   # SMAppService rejects login item changes for an unsigned application.
   identity: "-"
   notarize: false
@@ -108,7 +108,7 @@ nsis:
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
-  shortcutName: Pi Bot
+  shortcutName: Cola Bot
   runAfterFinish: true
   # User data stays on uninstall; removing chats and keys is the user's own call.
   deleteAppDataOnUninstall: false
