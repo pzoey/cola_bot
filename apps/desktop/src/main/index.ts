@@ -82,7 +82,7 @@ if (process.argv.includes("--sandbox-doctor")) {
     });
     mkdirSync(requested, { recursive: true, mode: 0o700 });
     const dataDir = realpathSync(requested);
-    app.setName(dev ? "Pi Bot Dev" : "Pi Bot");
+    app.setName(dev ? "Cola Bot Dev" : "Cola Bot");
     if (process.platform === "win32" && !dev) app.setAppUserModelId("app.pibot.desktop");
     const roleDir = background || embedded ? dataDir : join(dataDir, "gui-instance");
     mkdirSync(roleDir, { recursive: true, mode: 0o700 });
