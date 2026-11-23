@@ -6,11 +6,11 @@ import {
 
 // Also used before Chromium starts: this dialog cannot rely on a renderer or saved preferences.
 export const linuxStartupZh = {
-  "linuxStartup.title": "Pi Bot 无法安全启动",
-  "linuxStartup.intro": "Pi Bot 未启动；Chromium 进程沙箱必须保持开启。",
+  "linuxStartup.title": "Cola Bot 无法安全启动",
+  "linuxStartup.intro": "Cola Bot 未启动；Chromium 进程沙箱必须保持开启。",
   "linuxStartup.flags":
-    "启动参数要求关闭沙箱。请移除 --no-sandbox 等关闭沙箱的参数，执行 unset ELECTRON_DISABLE_SANDBOX，再打开 Pi Bot。",
-  "linuxStartup.root": "请以普通用户启动 Pi Bot，不要使用 sudo 或 root。",
+    "启动参数要求关闭沙箱。请移除 --no-sandbox 等关闭沙箱的参数，执行 unset ELECTRON_DISABLE_SANDBOX，再打开 Cola Bot。",
+  "linuxStartup.root": "请以普通用户启动 Cola Bot，不要使用 sudo 或 root。",
   "linuxStartup.clone": linuxUserNamespaceRemedies.linux_userns_disabled.zh,
   "linuxStartup.max": linuxUserNamespaceRemedies.linux_userns_limit_zero.zh,
   "linuxStartup.apparmor": linuxAppImageRemedy.zh,
@@ -20,11 +20,11 @@ export const linuxStartupZh = {
 } as const;
 
 export const linuxStartupEn = {
-  "linuxStartup.title": "Pi Bot cannot start safely",
-  "linuxStartup.intro": "Pi Bot has not started. Chromium's process sandbox must stay enabled.",
+  "linuxStartup.title": "Cola Bot cannot start safely",
+  "linuxStartup.intro": "Cola Bot has not started. Chromium's process sandbox must stay enabled.",
   "linuxStartup.flags":
-    "The launch arguments disable sandboxing. Remove --no-sandbox and other sandbox-disabling arguments, run unset ELECTRON_DISABLE_SANDBOX, then reopen Pi Bot.",
-  "linuxStartup.root": "Start Pi Bot as a regular user, without sudo or root.",
+    "The launch arguments disable sandboxing. Remove --no-sandbox and other sandbox-disabling arguments, run unset ELECTRON_DISABLE_SANDBOX, then reopen Cola Bot.",
+  "linuxStartup.root": "Start Cola Bot as a regular user, without sudo or root.",
   "linuxStartup.clone": linuxUserNamespaceRemedies.linux_userns_disabled.en,
   "linuxStartup.max": linuxUserNamespaceRemedies.linux_userns_limit_zero.en,
   "linuxStartup.apparmor": linuxAppImageRemedy.en,
