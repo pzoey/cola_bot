@@ -52,7 +52,7 @@ npmRebuild: false
 publish:
   provider: generic
   url: https://pibot.space/updates/
-# The sign-in page's "back to Pi Bot" link (Info.plist on macOS, desktop file on Linux;
+# The sign-in page's "back to Cola Bot" link (Info.plist on macOS, desktop file on Linux;
 # Windows registers at runtime, see src/main/window/app-url.ts).
 protocols:
   - name: Cola Bot
