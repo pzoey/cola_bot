@@ -125,7 +125,7 @@ async function packageTargets(jobs: ReturnType<typeof packageOptions>) {
         files: packageFiles(job.platform, job.arch),
         // Child entries and their dependencies run on the helper Node.
         asarUnpack: [...BASE_ASAR_UNPACK, ...childNodeUnpack(projectDir)],
-        artifactName: `PiBot-\${version}-\${os}-\${arch}${release ? "" : "-test"}.\${ext}`,
+        artifactName: `ColaBot-\${version}-\${os}-\${arch}${release ? "" : "-test"}.\${ext}`,
         extraMetadata: {
           ...(job.platform === "win" ? { name: "pi-bot" } : {}),
           pibotBuildMode: job.mode,
@@ -146,7 +146,7 @@ async function packageTargets(jobs: ReturnType<typeof packageOptions>) {
         },
         afterSign: async ({ appOutDir }) => {
           if (job.platform === "mac") {
-            const app = join(appOutDir, "Pi Bot.app");
+            const app = packagedElectron(appOutDir, platform.nodeName);
             // Its own identifier and entitlements; then the bundle seal below covers it again.
             await signNodeHelper(app, identity ?? "-", projectDir);
             if (!identity)
