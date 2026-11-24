@@ -11,7 +11,7 @@ import {
 } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
-import { dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { extractAll, extractFile, listPackage, statFile } from "@electron/asar";
@@ -58,7 +58,8 @@ export async function verifyMacPackage(
 ): Promise<void> {
   const signature = await verifySignature(application, signal);
   await verifyPackageFuses(application, mode);
-  verifyTargetBinary(join(application, "Contents", "MacOS", "Pi Bot"), "darwin", arch);
+  const appName = basename(application, ".app");
+  verifyTargetBinary(join(application, "Contents", "MacOS", appName), "darwin", arch);
   const resources = join(application, "Contents", "Resources");
   const daemon = join(resources, "cua-driver");
   accessSync(daemon, constants.X_OK);
@@ -148,7 +149,7 @@ export async function verifyMacPackage(
   }
   const plist = readFileSync(join(application, "Contents", "Info.plist"), "utf8");
   assert(plist.includes("app.pibot.desktop"), "Wrong application ID");
-  assert(plist.includes("Pi Bot"), "Wrong product name");
+  assert(plist.includes(appName), "Wrong product name");
   assert.match(plist, new RegExp(`<key>PiBotBuildMode</key>\\s*<string>${mode}</string>`));
   if (mode === "release")
     assert(plist.includes("<key>ElectronAsarIntegrity</key>"), "Missing ASAR integrity metadata");
@@ -330,7 +331,7 @@ export async function verifyMacPackage(
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const application = process.argv[2];
-  if (!application) throw new Error("Usage: node scripts/verify-mac-package.ts <Pi Bot.app>");
+  if (!application) throw new Error("Usage: node scripts/verify-mac-package.ts <Cola Bot.app>");
   await verifyMacPackage(
     resolve(application),
     undefined,
