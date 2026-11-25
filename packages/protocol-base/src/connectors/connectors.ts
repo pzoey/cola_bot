@@ -24,6 +24,8 @@ const configValue = z
   .max(4096)
   .refine((value) => !value.includes("\0"));
 const serverAuth = z.strictObject({
+  /** Optional owner of a dedicated credential/connection, enforced again at dispatch. */
+  botId: IdSchema.optional(),
   kind: z.enum(["none", "bearer", "oauth", "system"]),
   secretNames: z.array(secretName).max(64).default([]),
 });
@@ -278,3 +280,4 @@ export type Connector = z.output<typeof ConnectorSchema>;
 export type ConnectorToolRef = z.output<typeof ConnectorToolRefSchema>;
 export type ConnectorTool = z.output<typeof ConnectorToolSchema>;
 export type PluginInstallation = z.output<typeof PluginInstallationSchema>;
+

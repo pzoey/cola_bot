@@ -40,6 +40,8 @@ Click **Add** at the top right:
 
 ## MCP
 
+For Cola PLM, see [a separate Token for each Bot](cola-plm-mcp.md).
+
 ![Connections · MCP](../images/en/connections-mcp.png)
 
 With no MCP servers yet, the page offers **See what's there** (bring over from other AI tools) or **Add one yourself**.
@@ -127,3 +129,4 @@ Manage model API keys under **Settings → Models & API keys** and website crede
 ## Mail
 
 This version has no built-in mail connection (Gmail and others) yet; it comes in a later version. Until then, paste mail into the chat or connect your own mail MCP server.
+

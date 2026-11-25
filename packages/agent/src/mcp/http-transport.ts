@@ -20,7 +20,17 @@ export async function createHttpTransport(
     requestInit: { headers: { ...options.headers } },
     ...(options.oauth ? { authProvider: await createConnectorOAuthProvider(options.oauth) } : {}),
     fetch: async (url: string | URL | Request, init?: RequestInit) => {
-      const headers = new Headers(init?.headers);
+      const requestUrl = new URL(url instanceof Request ? url.url : url.toString());
+      const sameOrigin = requestUrl.origin === new URL(options.url).origin;
+      const headers = new Headers(url instanceof Request ? url.headers : undefined);
+      // The SDK may omit requestInit on reconnect/resume/notification/DELETE. Merge
+      // configured headers on every request; transport-owned protocol headers win.
+      if (sameOrigin)
+        for (const [name, value] of Object.entries(options.headers ?? {}))
+          headers.set(name, value);
+      new Headers(init?.headers).forEach((value, name) => headers.set(name, value));
+      if (!sameOrigin && new Headers(options.headers).has("authorization"))
+        throw new Error("Authenticated MCP endpoint changed origin");
       const get = (init?.method ?? "GET").toUpperCase() === "GET";
       const persistent = get && headers.get("accept")?.includes("text/event-stream") === true;
       const resumed = get && headers.has("last-event-id");
@@ -33,8 +43,14 @@ export async function createHttpTransport(
             : [AbortSignal.timeout(30_000)]),
         ...(init?.signal ? [init.signal] : []),
       ]);
-      const response = await fetch(url, { ...init, signal });
-      if (new URL(url.toString()).origin === new URL(options.url).origin)
+      const response = await fetch(url, {
+        ...init,
+        headers,
+        signal,
+        // An authenticated endpoint must never redirect credentials to another host.
+        ...(headers.has("authorization") ? { redirect: "error" as const } : {}),
+      });
+      if (sameOrigin)
         setAuthFailure(response.status === 401 || response.status === 403);
       return boundedMcpResponse(response, signal);
     },
@@ -69,3 +85,4 @@ export async function createHttpTransport(
   };
   return transport;
 }
+

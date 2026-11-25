@@ -40,6 +40,8 @@
 
 ## MCP
 
+Cola PLM 的独立 Bot 身份配置见[每个 Bot 使用独立 Token](cola-plm-mcp.md)。
+
 ![连接 · MCP](../images/zh/connections-mcp.png)
 
 还没有 MCP 时，页面会提示「看看有什么」（从其他 AI 工具带过来）或「自己添加」。
@@ -127,3 +129,4 @@ Bot 只读知识库里的内容，不会修改笔记。
 ## 邮件
 
 当前版本还没有内置邮件连接（Gmail 等），会在后续版本提供。需要邮件时，可以先把邮件内容复制给 Bot，或连接你自己的邮件 MCP 服务器。
+

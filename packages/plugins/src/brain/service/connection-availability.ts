@@ -78,6 +78,12 @@ export function connectionAvailability(
     )
   )
     result.reason = "no_access";
+  else if (
+    target.kind === "bot" &&
+    deps.connectors.configuration(connector.id)?.auth.botId &&
+    deps.connectors.configuration(connector.id)?.auth.botId !== target.id
+  )
+    result.reason = "no_access";
   else {
     const row = tool
       ? (deps.connectors.tool(connector.id, connector.catalogVersion, tool) ??
@@ -99,3 +105,4 @@ export function connectionAvailability(
   }
   return result;
 }
+

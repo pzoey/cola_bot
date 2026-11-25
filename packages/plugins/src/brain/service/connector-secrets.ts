@@ -9,6 +9,8 @@ export function connectorSecretUses(
   users?: UserSecretsPort,
   botId?: string,
 ): SecretUse[] {
+  if (server.auth.botId && botId && server.auth.botId !== botId)
+    throw new ConnectorOpenError("secret_required", "Connection belongs to another Bot");
   if (server.auth.kind === "system") return [];
   const names = new Set(server.auth.secretNames);
   const prefix = `IMPORT_${installationId.replaceAll("-", "").toUpperCase()}_`;
@@ -32,3 +34,4 @@ export function connectorSecretUses(
   }
   return uses.sort((a, b) => a.name.localeCompare(b.name));
 }
+

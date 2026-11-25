@@ -179,7 +179,12 @@ export function buildTargetStep(
           "Outside-sandbox confirmation required",
         );
       }
-      const bindings = connectorSecretUses(server, row.pluginInstallationId, this.deps.userSecrets);
+      const bindings = connectorSecretUses(
+        server,
+        row.pluginInstallationId,
+        this.deps.userSecrets,
+        server.auth.botId,
+      );
       const allowedSecretNames = new Set(server.auth.secretNames);
       const connection = await openConnectorConnection(
         {
@@ -248,6 +253,7 @@ export function buildTargetStep(
           server,
           row.pluginInstallationId,
           this.deps.userSecrets,
+          server.auth.botId,
         );
         if (signal.aborted || connectorDigest(bindings) !== connectorDigest(current))
           throw new ConnectorOpenError("secret_required", "Secret changed while opening");
@@ -314,3 +320,4 @@ export function subscribeToolChangesStep(
   });
   this.toolChangeUnsubs.set(connectorId, unsubscribe);
 }
+
